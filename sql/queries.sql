@@ -73,3 +73,19 @@ SELECT hour, num_delays
 FROM Q4_hour_counts
 WHERE num_delays = (SELECT MAX(num_delays) FROM Q4_hour_counts);
 
+-- Query 5: What was the average delay length per line in 2025?
+
+SELECT line, AVG(delay_minutes) AS avg_delay_length
+FROM subway_delays
+WHERE delay_date >= '2025-01-01' AND delay_date < '2026-01-01'
+GROUP BY line;
+
+/*
+WITH line_delay_avgs AS (
+    SELECT line, AVG(delay_minutes) AS avg_delay_length
+    FROM subway_delays
+    WHERE delay_date <= '2025-01-01' AND delay_date < '2026-01-01'
+    GROUP BY line;
+)
+*/
+
