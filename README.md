@@ -61,13 +61,13 @@ Blank values in the CSVs are loaded as NULL.
 ## Questions the queries answer
 
 1. Which line had the most delays in 2025?
-2. Which day of the week had the most delays?
+2. Which day of the week had the most delays in 2025?
 3. Which month had the most delays in 2025?
 4. Which hour of the day had the most delays in Q4 2025?
-5. What is the average delay length per line?
-6. Which stations had more than 100 delays?
+5. What was the average delay length per line in 2025?
+6. Which stations had more than 100 delays in 2025?
 7. What are the most common causes of delay, by description?
-8. Which stations lost more total minutes than the average station?
+8. Which stations lost more total minutes than the average station in 2025?
 
 ## Data quality checks
 
