@@ -28,6 +28,24 @@ A running log of the choices I made on this project, what else I considered, and
 - **Alternatives considered:** pandas for loading and cleaning
 - **Why:** _Although pandas is great for data cleaning, it also modifies data in a manner which can defeat the purpose of learning SQL in the first place_
 
+## 6. Handling inconsistent `line` values
+
+**Problem:** Grouping `subway_delays` by `line` returned 26 distinct values.
+These included spelling variants of the same line (YU, YUS, LINE 1), about a
+dozen formats for delays affecting both lines (YU/BD, YU/ BD, BD/YU, ...),
+bus and streetcar route names, and 77 NULLs.
+
+**Options considered:**
+1. Clean values at load time in load.py
+2. Keep the raw table untouched and clean in SQL (CASE / view)
+3. Leave as is and document it
+
+**Decision:** Option 2.
+
+**Why:** _Prefer to have the raw table as a fallback option, to reduce the chance of losing vital data_
+
+**Impact check:** Query 1's answer (YU, 13,082 raw) doesn't change under
+any reasonable grouping, since the next line (BD, 11,145) is far behind.
 ---
 
 ## Template for new entries
